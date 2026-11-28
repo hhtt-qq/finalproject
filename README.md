@@ -1,12 +1,27 @@
-# bst260project-template
 
-Instructions and template for projects for 2026 HSPH BST260
+# Final Project
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
+This project is completed as part of BST260 at the Harvard T.H. Chan School of Public Health in Fall 2026.
 
-Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
+The project explores public health datasets using R, with an emphasis on data wrangling, visualization, statistical analysis, and reproducible research.
 
-Please see [project suggestion text](https://vjcitn.github.io/bst260project-template/articles/stubs.html) for
-some suggestions of how you might proceed with project work on selected datasets.  More content will be
-added to this page in the near future.
+## Project Website
+
+https://hhtt-qq.github.io/finalproject/
+
+## Installation
+
+To install the package from GitHub:
+
+```r
+remotes::install_github("hhtt-qq/finalproject")
+```
+
+## Author
+
+Shengtian Huang
+
+## Course Resources
+
+- [Project Instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
+- [Project Suggestions](https://vjcitn.github.io/bst260project-template/articles/stubs.html)

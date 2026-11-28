@@ -1,20 +1,22 @@
-Package: bst260project
-Title: project code and narrative
+
+Package: finalproject
+Title: Public Health Data Analysis
 Version: 0.0.3
 Authors@R:
-    person(given = "yourfirstname",
-           family = "lastname",
+    person(given = "Shengtian",
+           family = "Huang",
            role = c("aut", "cre"),
-           email = "youremail@gmail.com",
-           comment = c(ORCID = "0000-0002-1825-0097"))
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+           email = "shengtianhuang@hsph.harvard.edu")
+Description: This project explores public health data using R.
+    It applies data visualization and statistical methods to investigate
+    public health research questions. It presents reproducible analyses
+    and discusses the findings and their limitations.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: knitr, testthat, rmarkdown, pkgdown, quarto
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/youreponame
-BugReports: https://github.com/youreponame/issues
+URL: https://github.com/hhtt-qq/finalproject, https://hhtt-qq.github.io/finalproject/
+BugReports: https://github.com/hhtt-qq/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)
