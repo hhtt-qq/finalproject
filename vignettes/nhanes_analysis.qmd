@@ -1,0 +1,487 @@
+
+---
+title: "Association Between BMI and Systolic Blood Pressure"
+author: "Shengtian Huang"
+format:
+  html:
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: true
+vignette: >
+  %\VignetteIndexEntry{Association Between BMI and Systolic Blood Pressure}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+## Introduction
+
+Body mass index (BMI) is a commonly used measure of body weight relative to height. Understanding its relationship with blood pressure is important because elevated blood pressure is a major risk factor for cardiovascular disease.
+
+This study examines the association between BMI and systolic blood pressure among U.S. adults aged 40 years and older.
+
+## Research Question
+
+How is body mass index associated with systolic blood pressure among U.S. adults aged 40 years and older?
+
+The analysis will adjust for age, sex, and race as potential confounders.
+
+## Data Source
+
+The data are obtained from the National Health and Nutrition Examination Survey (NHANES), conducted by the National Center for Health Statistics at the CDC.
+
+This analysis uses the NHANES dataset from version 2.1.4 of the R package NHANES. The dataset contains resampled observations from the 2009–2010 and 2011–2012 survey cycles.
+
+The resampling procedure accounts for the unequal sampling probabilities in the original survey. As a result, some participant IDs appear more than once.
+
+Data sources and documentation:
+
+- [CDC NHANES](https://www.cdc.gov/nchs/nhanes/)
+- [NHANES R Package](https://cran.r-project.org/package=NHANES)
+- [Dataset Documentation](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html)
+
+```{r}
+#| message: false
+#| warning: false
+
+library(NHANES)
+library(dplyr)
+library(ggplot2)
+
+data("NHANES")
+dim(NHANES)
+```
+
+## Data Preparation
+
+The analysis is restricted to adults aged 40 years and older. Six variables are selected for participant identification, exposure, outcome, and covariate adjustment.
+
+| Variable | Description                            | Type        |
+|----------|----------------------------------------|-------------|
+| ID       | Participant identifier                 | Identifier  |
+| BMI      | Body mass index (kg/m²)                | Continuous  |
+| BPSysAve | Average systolic blood pressure (mmHg) | Continuous  |
+| Age      | Age in years                           | Continuous  |
+| Sex      | Sex                                    | Categorical |
+| Race1    | Race and ethnicity                     | Categorical |
+
+```{r}
+nhanes_sub <- NHANES |>
+  filter(Age >= 40) |>
+  select(ID, BMI, BPSysAve, Age, Sex, Race1)
+
+dim(nhanes_sub)
+```
+
+### Missing Data
+
+```{r}
+colSums(is.na(nhanes_sub))
+```
+
+Complete-case analysis is used to exclude observations with missing values in the selected variables.
+
+```{r}
+nhanes_clean <- na.omit(nhanes_sub)
+
+dim(nhanes_clean)
+```
+
+Of the 4,541 eligible sample records, 4,353 remain after excluding records with missing values. Repeated participant IDs are retained in the primary analysis because they result from the resampling procedure used in the NHANES dataset.
+
+
+## Descriptive Statistics
+
+### Continuous Variables
+
+The mean, standard deviation, median, minimum, and maximum are calculated for age, BMI, and systolic blood pressure.
+
+```{r}
+nhanes_clean |>
+  summarise(
+    across(
+      c(Age, BMI, BPSysAve),
+      list(
+        mean = mean,
+        sd = sd,
+        median = median,
+        min = min,
+        max = max
+      )
+    )
+  ) |>
+  t() |>
+  round(2)
+```
+
+### Categorical Variables
+
+The distributions of sex and race are summarized using frequencies and percentages.
+
+```{r}
+nhanes_clean |>
+  count(Sex) |>
+  mutate(percentage = round(100 * n / sum(n), 2))
+```
+
+```{r}
+nhanes_clean |>
+  count(Race1) |>
+  mutate(percentage = round(100 * n / sum(n), 2))
+```
+
+
+### Summary of Descriptive Statistics
+
+The final analytical dataset contains 4,353 complete sample records. The mean age is 57.58 years (SD = 11.89), the mean BMI is 29.05 kg/m² (SD = 6.42), and the mean systolic blood pressure is 124.96 mmHg (SD = 18.21).
+
+The distribution of sex is relatively balanced, with 50.95% female and 49.05% male records. White is the largest race and ethnicity category, accounting for 73.01% of the analytical sample.
+
+Both BMI and systolic blood pressure have mean values slightly higher than their medians. Their distributions will be examined further through visualization.
+
+
+## Data Visualization
+
+### Distribution of BMI
+
+```{r}
+#| fig-cap: "Distribution of BMI among adults aged 40 years and older."
+
+ggplot(nhanes_clean, aes(x = BMI)) +
+  geom_histogram(binwidth = 2, fill = "steelblue", color = "white") +
+  labs(
+    x = "BMI (kg/m²)",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+### Distribution of Systolic Blood Pressure
+
+```{r}
+#| fig-cap: "Distribution of average systolic blood pressure."
+
+ggplot(nhanes_clean, aes(x = BPSysAve)) +
+  geom_histogram(binwidth = 5, fill = "steelblue", color = "white") +
+  labs(
+    x = "Systolic Blood Pressure (mmHg)",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+
+### Association Between BMI and Systolic Blood Pressure
+
+```{r}
+#| fig-cap: "Relationship between BMI and systolic blood pressure."
+
+ggplot(nhanes_clean, aes(x = BMI, y = BPSysAve)) +
+  geom_point(alpha = 0.2, color = "steelblue") +
+  geom_smooth(method = "lm", formula = y ~ x, color = "darkred") +
+  labs(
+    x = "BMI (kg/m²)",
+    y = "Systolic Blood Pressure (mmHg)"
+  ) +
+  theme_minimal()
+```
+
+
+### Association by Sex
+
+```{r}
+#| fig-cap: "Relationship between BMI and systolic blood pressure by sex."
+
+ggplot(nhanes_clean, aes(x = BMI, y = BPSysAve, color = Sex)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(method = "lm", formula = y ~ x) +
+  labs(
+    x = "BMI (kg/m²)",
+    y = "Systolic Blood Pressure (mmHg)",
+    color = "Sex"
+  ) +
+  theme_minimal()
+```
+
+
+### Interpretation of Visualizations
+
+The distribution of BMI is right-skewed, with most observations between 20 and 40 kg/m². Systolic blood pressure also shows a right-skewed distribution, with the highest concentration around 120 mmHg.
+
+The scatterplot suggests a weak positive association between BMI and systolic blood pressure. However, substantial variation in blood pressure is observed across BMI levels.
+
+The sex-specific regression lines suggest a positive association among females and a nearly flat association among males. This pattern indicates possible effect modification by sex, which will be examined further through regression analysis.
+
+Several extreme observations are present. Their potential influence will be evaluated through model diagnostics.
+
+
+## Linear Regression
+
+### Simple Linear Regression
+
+A simple linear regression model is used to examine the unadjusted association between BMI and systolic blood pressure.
+
+```{r}
+model1 <- lm(BPSysAve ~ BMI, data = nhanes_clean)
+
+summary(model1)
+confint(model1)
+```
+
+
+### Multiple Linear Regression
+
+A multiple linear regression model is fitted to examine the association between BMI and systolic blood pressure after adjusting for age, sex, and race.
+
+```{r}
+model2 <- lm(BPSysAve ~ BMI + Age + Sex + Race1,
+             data = nhanes_clean)
+
+summary(model2)
+confint(model2)
+```
+
+
+### Interaction Between BMI and Sex
+
+The exploratory visualization suggests that the association between BMI and systolic blood pressure may differ by sex. An interaction term is therefore included in the regression model.
+
+```{r}
+model3 <- lm(BPSysAve ~ BMI * Sex + Age + Race1,
+             data = nhanes_clean)
+
+summary(model3)
+confint(model3)
+
+anova(model2, model3)
+```
+
+
+### Interpretation of Regression Results
+
+In the simple linear regression model, a one-unit increase in BMI was associated with a 0.175 mmHg higher systolic blood pressure (95% CI: 0.091 to 0.259, p = 0.0000458). However, BMI alone explained only 0.38% of the variation in systolic blood pressure.
+
+After adjusting for age, sex, and race, the estimated association remained positive. A one-unit increase in BMI was associated with a 0.178 mmHg higher systolic blood pressure (95% CI: 0.098 to 0.257, p = 0.0000123).
+
+The BMI coefficient changed very little after adjustment. The multiple regression model explained 12.92% of the variation in systolic blood pressure, compared with 0.38% in the simple regression model.
+
+The interaction model suggested that the association between BMI and systolic blood pressure differed by sex. The estimated BMI coefficient was 0.248 mmHg per unit of BMI among females and 0.056 mmHg among males.
+
+The interaction coefficient was -0.192 (95% CI: -0.357 to -0.027), with a p-value of 0.0228. However, adding the interaction term only increased R-squared from 0.1292 to 0.1302.
+
+Overall, the results suggest a positive but small association between BMI and systolic blood pressure. The association may be stronger among females than males.
+
+The reported confidence intervals and p-values are based on conventional linear regression assumptions. Because the dataset contains repeated participant IDs from resampling, these inference results should be interpreted cautiously.
+
+
+## Model Diagnostics
+
+Diagnostic plots are used to evaluate the assumptions of the multiple linear regression model, including linearity, residual normality, constant variance, and influential observations.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "Diagnostic plots for the multiple linear regression model."
+
+par(mfrow = c(2, 2))
+plot(model2)
+par(mfrow = c(1, 1))
+```
+
+
+### Interpretation of Model Diagnostics
+
+The residuals versus fitted values plot shows no strong systematic curvature, suggesting that the linearity assumption is reasonably satisfied.
+
+The Q-Q plot shows a noticeable deviation from normality in the upper tail, indicating the presence of large positive residuals.
+
+The increasing trend in the scale-location plot suggests heteroscedasticity, with greater residual variability at higher fitted values.
+
+The residuals versus leverage plot identifies several observations with large residuals or relatively high leverage. These observations are retained because there is no evidence at this stage that they represent data errors.
+
+Overall, the linear regression model provides a useful description of the association, but the conventional standard errors and confidence intervals should be interpreted cautiously.
+
+
+## Sensitivity Analysis
+
+### Analysis Using Unique Participant IDs
+
+The primary analysis retains repeated participant IDs because they are part of the resampling procedure used in the NHANES dataset. As a sensitivity analysis, the regression models are fitted again using one record per participant.
+
+```{r}
+nhanes_unique <- nhanes_clean |>
+  distinct(ID, .keep_all = TRUE)
+
+nrow(nhanes_unique)
+
+model_unique <- lm(BPSysAve ~ BMI + Age + Sex + Race1,
+                   data = nhanes_unique)
+
+summary(model_unique)
+confint(model_unique)["BMI", ]
+```
+
+The interaction model is also fitted using unique participant records to examine whether the observed sex difference remains consistent.
+
+```{r}
+model_unique_interaction <- lm(
+  BPSysAve ~ BMI * Sex + Age + Race1,
+  data = nhanes_unique
+)
+
+summary(model_unique_interaction)
+anova(model_unique, model_unique_interaction)
+```
+
+
+### Cluster-Robust Standard Errors
+
+Cluster-robust standard errors are used to account for heteroscedasticity and potential dependence among records with the same participant ID.
+
+```{r}
+library(sandwich)
+library(lmtest)
+
+robust_vcov <- vcovCL(model2, cluster = nhanes_clean$ID)
+
+coeftest(model2, vcov. = robust_vcov)
+coefci(model2, vcov. = robust_vcov)["BMI", ]
+```
+
+```{r}
+coeftest(
+  model3,
+  vcov. = vcovCL(model3, cluster = nhanes_clean$ID)
+)
+```
+
+
+### Influential Observations
+
+Cook's distance is used to identify potentially influential observations. A threshold of 4/n is used as a screening criterion.
+
+```{r}
+cook <- cooks.distance(model2)
+
+sum(cook > 4 / nrow(nhanes_clean))
+max(cook)
+```
+
+The adjusted regression model is fitted again after excluding observations above this threshold to evaluate the sensitivity of the estimated BMI association.
+
+```{r}
+model_influence <- lm(
+  BPSysAve ~ BMI + Age + Sex + Race1,
+  data = nhanes_clean[cook <= 4 / nrow(nhanes_clean), ]
+)
+
+summary(model_influence)
+confint(model_influence)["BMI", ]
+```
+
+
+### Interpretation of Sensitivity Analyses
+
+After removing repeated participant IDs, 2,742 unique participants remained. The adjusted BMI coefficient decreased from 0.178 to 0.132 mmHg per unit of BMI (95% CI: 0.030 to 0.233, p = 0.0109). The association remained positive.
+
+Using cluster-robust standard errors increased the standard error of the BMI coefficient from 0.041 to 0.065. The adjusted association remained statistically significant (95% CI: 0.050 to 0.305, p = 0.0064).
+
+The interaction between BMI and sex remained statistically significant in the unique participant analysis under conventional regression assumptions. However, it was no longer statistically significant when cluster-robust standard errors were used (p = 0.1572). Therefore, the evidence for effect modification by sex was not robust across the different analytical approaches.
+
+Using Cook's distance, 259 records were identified as potentially influential. After excluding these records, the adjusted BMI coefficient increased to 0.213 (95% CI: 0.142 to 0.284). This suggests that the positive association was not solely driven by influential observations.
+
+Overall, the sensitivity analyses support a positive association between BMI and systolic blood pressure, although the estimated magnitude varies across analytical approaches.
+
+
+### Comparison of Regression Results
+
+```{r}
+results <- data.frame(
+  Model = c(
+    "Unadjusted",
+    "Adjusted",
+    "Unique participant IDs",
+    "Cluster-robust",
+    "Excluding influential records"
+  ),
+  Estimate = c(
+    coef(model1)["BMI"],
+    coef(model2)["BMI"],
+    coef(model_unique)["BMI"],
+    coef(model2)["BMI"],
+    coef(model_influence)["BMI"]
+  ),
+  Lower = c(
+    confint(model1)["BMI", 1],
+    confint(model2)["BMI", 1],
+    confint(model_unique)["BMI", 1],
+    coefci(model2, vcov. = robust_vcov)["BMI", 1],
+    confint(model_influence)["BMI", 1]
+  ),
+  Upper = c(
+    confint(model1)["BMI", 2],
+    confint(model2)["BMI", 2],
+    confint(model_unique)["BMI", 2],
+    coefci(model2, vcov. = robust_vcov)["BMI", 2],
+    confint(model_influence)["BMI", 2]
+  )
+)
+
+knitr::kable(results, digits = 3,
+             caption = "BMI coefficients and 95% confidence intervals.")
+```
+
+```{r}
+#| fig-cap: "Comparison of BMI coefficients across analytical approaches."
+
+ggplot(results, aes(x = Estimate, y = reorder(Model, Estimate))) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_errorbar(aes(xmin = Lower, xmax = Upper),
+                orientation = "y", width = 0.15) +
+  geom_point(size = 3, color = "steelblue") +
+  labs(
+    x = "BMI coefficient (mmHg per kg/m²)",
+    y = NULL
+  ) +
+  theme_minimal()
+```
+
+
+## Discussion
+
+### Main Findings
+
+This study examined the association between BMI and systolic blood pressure among adults aged 40 years and older using NHANES data.
+
+After adjusting for age, sex, and race, higher BMI was associated with higher systolic blood pressure. The estimated difference was approximately 0.178 mmHg per one-unit increase in BMI, with a cluster-robust 95% confidence interval of 0.050 to 0.305 mmHg.
+
+Although the association was statistically significant, its magnitude was relatively small. BMI alone explained less than 1% of the variation in systolic blood pressure, suggesting that other factors also play important roles.
+
+The exploratory interaction analysis suggested a stronger association among females than males. However, this interaction was no longer statistically significant after accounting for heteroscedasticity and repeated participant IDs. Further investigation would be needed to determine whether this difference is consistent.
+
+### Limitations
+
+First, NHANES is a cross-sectional observational survey. The observed association does not establish a causal relationship between BMI and systolic blood pressure.
+
+Second, the NHANES dataset used in this analysis contains repeated participant IDs due to resampling. Although sensitivity analyses and cluster-robust standard errors were used, these methods do not fully account for the original complex survey design.
+
+Third, the regression model adjusted for age, sex, and race, but other potentially important confounders, such as physical activity, smoking, medication use, and dietary habits, were not included.
+
+Fourth, complete-case analysis may introduce selection bias if missing values are related to BMI, blood pressure, or other participant characteristics.
+
+Finally, model diagnostics indicated heteroscedasticity and departures from residual normality. These findings limit the reliability of conventional regression-based inference.
+
+### Future Research
+
+Future studies could incorporate the original NHANES survey weights, additional health-related covariates, and nonlinear models to better characterize the relationship between BMI and blood pressure.
+
+## Conclusion
+
+Among the NHANES sample records of adults aged 40 years and older, higher BMI was associated with slightly higher systolic blood pressure after adjusting for age, sex, and race.
+
+The positive association remained consistent across sensitivity analyses. However, its magnitude was small, and the evidence for effect modification by sex was inconclusive.
+
+These findings suggest that BMI is associated with systolic blood pressure but explains only a limited proportion of its variability.
+

@@ -1,3 +1,35 @@
+
 url: https://hhtt-qq.github.io/finalproject/
+
 template:
   bootstrap: 5
+
+navbar:
+  structure:
+    left: [home, proposal, analyses, reference, resources]
+    right: [search, github]
+
+  components:
+    home:
+      text: Home
+      href: index.html
+
+    proposal:
+      text: Proposal
+      href: articles/proposal.html
+
+    analyses:
+      text: Analyses
+      menu:
+      - text: "Study 1: BMI and Systolic Blood Pressure"
+        href: articles/nhanes_analysis.html
+      - text: "Study 2: Waterborne Disease Outbreaks"
+        href: articles/waterborne_analysis.html
+
+    resources:
+      text: Course Resources
+      menu:
+      - text: Project Instructions
+        href: articles/instructions.html
+      - text: Project Suggestions
+        href: articles/stubs.html

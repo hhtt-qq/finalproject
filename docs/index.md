@@ -1,23 +1,60 @@
-# Finalproject
+# finalproject
 
-This project is completed as part of BST260 at the Harvard T.H. Chan
+This project was completed as part of BST260 at the Harvard T.H. Chan
 School of Public Health in Fall 2026.
 
-The project explores public health datasets using R, with an emphasis on
-data wrangling, visualization, statistical analysis, and reproducible
-research.
+## Project Overview
+
+This project investigates two public health research questions using R.
+Both analyses include data preparation, descriptive statistics,
+visualization, statistical inference, regression modeling, and
+sensitivity analyses.
+
+## Study 1: BMI and Systolic Blood Pressure
+
+This study examines the association between BMI and systolic blood
+pressure among adults aged 40 years and older using NHANES data.
+
+After adjusting for age, sex, and race, higher BMI was associated with
+slightly higher systolic blood pressure. The positive association
+remained consistent across sensitivity analyses.
+
+## Study 2: Seasonal Differences in Waterborne Disease Outbreak Size
+
+This study examines seasonal differences in the size of reported
+waterborne disease outbreaks using CDC data from 1971 to 2023.
+
+After adjusting for calendar year and water exposure type, the geometric
+mean outbreak size was approximately 50.8% higher in summer than in
+winter. This finding remained consistent across sensitivity analyses.
 
 ## Project Website
 
-<https://hhtt-qq.github.io/finalproject/>
+- [Project Homepage](https://hhtt-qq.github.io/finalproject/)
+- [Project
+  Proposal](https://hhtt-qq.github.io/finalproject/articles/proposal.html)
+- [NHANES
+  Analysis](https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis.html)
+- [CDC Waterborne
+  Analysis](https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis.html)
 
 ## Installation
-
-To install the package from GitHub:
 
 ``` r
 
 remotes::install_github("hhtt-qq/finalproject")
+```
+
+## Package Function
+
+The package provides a reusable function for converting month numbers
+into seasons.
+
+``` r
+
+library(finalproject)
+
+get_season(1:12)
 ```
 
 ## Author

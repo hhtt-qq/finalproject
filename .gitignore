@@ -2,3 +2,9 @@
 .Rhistory
 .RData
 .Ruserdata
+.DS_Store
+/vignettes/nhanes_analysis.html
+/vignettes/nhanes_analysis_files/
+/vignettes/waterborne_analysis.html
+/vignettes/waterborne_analysis_files/
+.quarto/

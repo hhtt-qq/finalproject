@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Public Health Data Analysis • finalproject</title>
+<title>Title: Public Health Data Analysis Using NHANES and CDC Outbreak Data • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Public Health Data Analysis">
-<meta name="description" content="This project explores public health data using R. It applies data visualization and statistical methods to investigate public health research questions. It presents reproducible analyses and discusses the findings and their limitations.">
-<meta property="og:description" content="This project explores public health data using R. It applies data visualization and statistical methods to investigate public health research questions. It presents reproducible analyses and discusses the findings and their limitations.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Title: Public Health Data Analysis Using NHANES and CDC Outbreak Data">
+<meta name="description" content="This project investigates the association between body mass index and systolic blood pressure using NHANES data. It also examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data. The analyses include descriptive statistics, data visualization, statistical inference, regression modeling, and sensitivity analyses.">
+<meta property="og:description" content="This project investigates the association between body mass index and systolic blood pressure using NHANES data. It also examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data. The analyses include descriptive statistics, data visualization, statistical inference, regression modeling, and sensitivity analyses.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -31,13 +31,21 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="active nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/proposal.html">Proposal</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyses" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyses</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyses">
+<li><a class="dropdown-item" href="articles/nhanes_analysis.html">Study 1: BMI and Systolic Blood Pressure</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne_analysis.html">Study 2: Waterborne Disease Outbreaks</a></li>
+  </ul>
+</li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/proposal.html">Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-course-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Course Resources</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-course-resources">
+<li><a class="dropdown-item" href="articles/instructions.html">Project Instructions</a></li>
+    <li><a class="dropdown-item" href="articles/stubs.html">Project Suggestions</a></li>
   </ul>
 </li>
       </ul>
@@ -54,21 +62,50 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="finalproject">Finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
+<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>This project is completed as part of BST260 at the Harvard T.H. Chan School of Public Health in Fall 2026.</p>
-<p>The project explores public health datasets using R, with an emphasis on data wrangling, visualization, statistical analysis, and reproducible research.</p>
+<p>This project was completed as part of BST260 at the Harvard T.H. Chan School of Public Health in Fall 2026.</p>
+<div class="section level2">
+<h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
+</h2>
+<p>This project investigates two public health research questions using R. Both analyses include data preparation, descriptive statistics, visualization, statistical inference, regression modeling, and sensitivity analyses.</p>
+</div>
+<div class="section level2">
+<h2 id="study-1-bmi-and-systolic-blood-pressure">Study 1: BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#study-1-bmi-and-systolic-blood-pressure"></a>
+</h2>
+<p>This study examines the association between BMI and systolic blood pressure among adults aged 40 years and older using NHANES data.</p>
+<p>After adjusting for age, sex, and race, higher BMI was associated with slightly higher systolic blood pressure. The positive association remained consistent across sensitivity analyses.</p>
+</div>
+<div class="section level2">
+<h2 id="study-2-seasonal-differences-in-waterborne-disease-outbreak-size">Study 2: Seasonal Differences in Waterborne Disease Outbreak Size<a class="anchor" aria-label="anchor" href="#study-2-seasonal-differences-in-waterborne-disease-outbreak-size"></a>
+</h2>
+<p>This study examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data from 1971 to 2023.</p>
+<p>After adjusting for calendar year and water exposure type, the geometric mean outbreak size was approximately 50.8% higher in summer than in winter. This finding remained consistent across sensitivity analyses.</p>
+</div>
 <div class="section level2">
 <h2 id="project-website">Project Website<a class="anchor" aria-label="anchor" href="#project-website"></a>
 </h2>
-<p><a href="https://hhtt-qq.github.io/finalproject/" class="uri">https://hhtt-qq.github.io/finalproject/</a></p>
+<ul>
+<li><a href="https://hhtt-qq.github.io/finalproject/">Project Homepage</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/proposal.html">Project Proposal</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis.html">NHANES Analysis</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis.html">CDC Waterborne Analysis</a></li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>To install the package from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"hhtt-qq/finalproject"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="package-function">Package Function<a class="anchor" aria-label="anchor" href="#package-function"></a>
+</h2>
+<p>The package provides a reusable function for converting month numbers into seasons.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hhtt-qq/finalproject" class="external-link">finalproject</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/get_season.html">get_season</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a>
@@ -95,7 +132,9 @@
 <div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
-<li><a href="https://www.r-project.org/Licenses/Artistic-2.0" class="external-link">Artistic-2.0</a></li>
+<li>
+<a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a>
+</li>
 </ul>
 </div>
 

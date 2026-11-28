@@ -3,6 +3,10 @@
 title: "Final Project Proposal"
 author: "Shengtian Huang"
 format: html
+vignette: >
+  %\VignetteIndexEntry{Final Project Proposal}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 **To: BST260 Teaching Team, Fall 2026**
