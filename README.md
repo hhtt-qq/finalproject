@@ -1,5 +1,5 @@
 
-# Final Project
+# Finalproject
 
 This project is completed as part of BST260 at the Harvard T.H. Chan School of Public Health in Fall 2026.
 

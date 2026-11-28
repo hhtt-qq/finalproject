@@ -1,4 +1,4 @@
-# Final Project
+# Finalproject
 
 This project is completed as part of BST260 at the Harvard T.H. Chan
 School of Public Health in Fall 2026.
@@ -51,5 +51,7 @@ Shengtian Huang
 
 - [Instructions for BST260 projects,
   2026](https://hhtt-qq.github.io/finalproject/articles/instructions.md):
+- [Final Project
+  Proposal](https://hhtt-qq.github.io/finalproject/articles/proposal.md):
 - [Stubs for BST260 projects,
   2026](https://hhtt-qq.github.io/finalproject/articles/stubs.md):
