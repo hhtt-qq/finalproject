@@ -50,3 +50,13 @@ Shengtian Huang
 
 - [Project Instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
 - [Project Suggestions](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
+
+## AI Use Disclosure
+
+#### AI Model:*OpenAI ChatGPT (GPT-6.2)
+#### Representative Prompts and Requests:
+1. Please help me improve the wording and clarity of this explanation.
+2. This command returned an error. Could you explain the cause and suggest a solution?
+3. Please provide some ideas on how to structure a data analysis report.
+#### Role of AI:
+With the assistance of AI, I improved my English expression and gained a better understanding of how to organize a scientific data analysis report. Since this was my first time developing a report of this kind, AI provided helpful guidance throughout the process. 
