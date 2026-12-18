@@ -6,7 +6,7 @@ template:
 
 navbar:
   structure:
-    left: [home, proposal, analyses, reference, resources]
+    left: [home, proposal, analyses, reference]
     right: [search, github]
 
   components:
@@ -25,11 +25,3 @@ navbar:
         href: articles/nhanes_analysis.html
       - text: "Study 2: Waterborne Disease Outbreaks"
         href: articles/waterborne_analysis.html
-
-    resources:
-      text: Course Resources
-      menu:
-      - text: Project Instructions
-        href: articles/instructions.html
-      - text: Project Suggestions
-        href: articles/stubs.html

@@ -2,12 +2,10 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  instructions: instructions.html
   nhanes_analysis: nhanes_analysis.html
   proposal: proposal.html
-  stubs: stubs.html
   waterborne_analysis: waterborne_analysis.html
-last_built: 2026-11-28T04:51Z
+last_built: 2026-12-18T15:52Z
 urls:
   reference: https://hhtt-qq.github.io/finalproject/reference
   article: https://hhtt-qq.github.io/finalproject/articles

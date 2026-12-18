@@ -1,6 +1,22 @@
 # Seasonal Differences in Waterborne Disease Outbreak Size
 
-## 1 Introduction
+## 1 Abstract
+
+Waterborne disease outbreaks remain an important public health concern,
+and understanding their seasonal patterns may help guide prevention
+efforts. This study examined seasonal differences in reported outbreak
+size using 3,106 waterborne outbreak records from the CDC National
+Outbreak Reporting System, covering 1971–2023. Descriptive statistics,
+nonparametric tests, and regression models were used to compare outbreak
+sizes across seasons. Summer had the highest median outbreak size (12
+illnesses), compared with 6 in winter. After adjusting for calendar year
+and water exposure type, summer outbreaks had an estimated geometric
+mean size 50.8% higher than winter outbreaks (ratio = 1.508; robust 95%
+CI: 1.301–1.747). This finding remained consistent across sensitivity
+analyses. However, reporting limitations and the observational study
+design prevent causal conclusions.
+
+## 2 Introduction
 
 Waterborne disease outbreaks are an important public health concern.
 Exposure to contaminated drinking water, recreational water, and other
@@ -12,7 +28,7 @@ influence the occurrence and size of waterborne disease outbreaks.
 This study examines seasonal differences in the size of reported
 waterborne disease outbreaks in the United States.
 
-## 2 Research Question
+## 3 Research Question
 
 How does the size of reported waterborne disease outbreaks vary across
 seasons in the United States?
@@ -21,7 +37,7 @@ Outbreak size is measured by the number of reported illnesses per
 outbreak. The analysis will adjust for calendar year and water exposure
 type.
 
-## 3 Data Source
+## 4 Data Source
 
 The data are obtained from the National Outbreak Reporting System (NORS)
 maintained by the Centers for Disease Control and Prevention (CDC).
@@ -49,6 +65,8 @@ Data sources and documentation:
 - [BST260 Lecture: Exploring the US CDC
   API](https://vjcitn.github.io/2026vjc/slides/prob/20-sep23-cards-cdc.html)
 
+Code
+
 ``` r
 
 library(finalproject)
@@ -62,9 +80,9 @@ length(waterborne)
 
     [1] 66713
 
-## 4 Data Preparation
+## 5 Data Preparation
 
-### 4.1 Converting the Nested List
+### 5.1 Converting the Nested List
 
 The original dataset is stored as a nested list, with each element
 representing an outbreak record. Different records may contain different
@@ -75,6 +93,8 @@ filling unavailable fields with missing values. This structure makes
 filtering, summarization, visualization, and statistical modeling
 easier.
 
+Code
+
 ``` r
 
 water_df <- bind_rows(waterborne)
@@ -84,10 +104,12 @@ dim(water_df)
 
     [1] 66713    23
 
-### 4.2 Selecting Waterborne Outbreaks
+### 5.2 Selecting Waterborne Outbreaks
 
 Although the dataset is named waterborne, it includes outbreaks
 associated with several modes of transmission.
+
+Code
 
 ``` r
 
@@ -110,6 +132,8 @@ table(water_df$primary_mode)
 
 Only outbreaks with water as the primary mode of transmission are
 included in this study.
+
+Code
 
 ``` r
 
@@ -135,7 +159,7 @@ dim(water_sub)
 
     [1] 3106    7
 
-### 4.3 Variables of Interest
+### 5.3 Variables of Interest
 
 | Variable       | Description                        | Type           |
 |----------------|------------------------------------|----------------|
@@ -152,7 +176,7 @@ dim(water_sub)
 The unit of analysis is an individual reported waterborne disease
 outbreak.
 
-### 4.4 Date and Season Conversion
+### 5.4 Date and Season Conversion
 
 A reusable function is defined to convert month numbers into four
 seasonal categories.
@@ -164,6 +188,8 @@ function ensures consistent season definitions throughout the analysis.
 Because the dataset provides only the year and month, the first day of
 each month is used to construct an approximate date. This date
 represents the reported month rather than the exact outbreak date.
+
+Code
 
 ``` r
 
@@ -187,6 +213,8 @@ head(water_sub)
     6 row-6gad~jc69_q24a  1971     6 Vermo…         3 Drinking water Unknown  Summer
     # ℹ 1 more variable: date <date>
 
+Code
+
 ``` r
 
 table(water_sub$season)
@@ -196,10 +224,12 @@ table(water_sub$season)
     Winter Spring Summer   Fall
        431    663   1487    525 
 
-### 4.5 Missing Data and Duplicate Records
+### 5.5 Missing Data and Duplicate Records
 
 Missing values and duplicate outbreak identifiers are examined before
 statistical analysis.
+
+Code
 
 ``` r
 
@@ -211,6 +241,8 @@ colSums(is.na(water_sub))
     water_exposure       etiology         season           date
                  0             76              0              0 
 
+Code
+
 ``` r
 
 sum(duplicated(water_sub$outbreak_id))
@@ -221,6 +253,8 @@ sum(duplicated(water_sub$outbreak_id))
 Records with invalid months or missing illness counts are excluded.
 Positive illness counts are required because outbreak size will be
 log-transformed in the regression analysis.
+
+Code
 
 ``` r
 
@@ -237,6 +271,8 @@ dim(water_clean)
 A separate complete-case dataset is created for regression analysis to
 ensure that calendar year and water exposure type are available.
 
+Code
+
 ``` r
 
 water_model <- water_clean |>
@@ -249,7 +285,9 @@ dim(water_model)
 
     [1] 3106    9
 
-### 4.6 Extreme Observations
+### 5.6 Extreme Observations
+
+Code
 
 ``` r
 
@@ -272,7 +310,7 @@ Large outbreak records will be examined rather than automatically
 removed. Their potential influence on the statistical analysis will be
 evaluated through sensitivity analysis.
 
-### 4.7 Summary of Data Preparation
+### 5.7 Summary of Data Preparation
 
 Among the 66,713 original outbreak records, 3,106 were identified as
 waterborne outbreaks.
@@ -293,12 +331,14 @@ The largest recorded outbreak occurred in Wisconsin in March 1993, with
 analysis, and its influence will be examined through sensitivity
 analysis.
 
-## 5 Descriptive Statistics
+## 6 Descriptive Statistics
 
-### 5.1 Overall Outbreak Characteristics
+### 6.1 Overall Outbreak Characteristics
 
 The distribution of outbreak size is summarized using the mean, standard
 deviation, median, quartiles, minimum, and maximum.
+
+Code
 
 ``` r
 
@@ -329,11 +369,13 @@ water_clean |>
     min         2.00
     max    403000.00
 
-### 5.2 Seasonal Differences in Outbreak Size
+### 6.2 Seasonal Differences in Outbreak Size
 
 Outbreak frequency and size are summarized separately for each season.
 The median and interquartile range are particularly useful because the
 distribution of outbreak size is highly skewed.
+
+Code
 
 ``` r
 
@@ -366,10 +408,12 @@ knitr::kable(
 
 Descriptive statistics of outbreak size by season. {.table .caption-top}
 
-### 5.3 Water Exposure Type
+### 6.3 Water Exposure Type
 
 The frequency and size of outbreaks are summarized by water exposure
 type.
+
+Code
 
 ``` r
 
@@ -407,10 +451,12 @@ water_clean |>
 Outbreak characteristics by water exposure type. {.table .caption-top
 style="width:100%;"}
 
-### 5.4 Calendar Year
+### 6.4 Calendar Year
 
 The distribution of outbreak years is summarized to describe the
 temporal coverage of the dataset.
+
+Code
 
 ``` r
 
@@ -420,7 +466,7 @@ summary(water_clean$year)
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
        1971    1990    2007    2003    2016    2023 
 
-### 5.5 Summary of Descriptive Statistics
+### 6.5 Summary of Descriptive Statistics
 
 The analytical dataset contains 3,106 waterborne outbreak records from
 1971 to 2023. The mean outbreak size is 210.75 illnesses, while the
@@ -444,9 +490,11 @@ for 40.44% of the records, followed by treated recreational water at
 Differences in outbreak size across water exposure categories suggest
 that water exposure type should be considered in the adjusted analysis.
 
-## 6 Data Visualization
+## 7 Data Visualization
 
-### 6.1 Distribution of Outbreak Size
+### 7.1 Distribution of Outbreak Size
+
+Code
 
 ``` r
 
@@ -463,10 +511,12 @@ ggplot(water_clean, aes(x = illnesses)) +
 
 Distribution of reported illnesses per outbreak.
 
-### 6.2 Distribution of Log-Transformed Outbreak Size
+### 7.2 Distribution of Log-Transformed Outbreak Size
 
 A log transformation is applied to reduce the influence of extremely
 large outbreak sizes and improve the visualization of the distribution.
+
+Code
 
 ``` r
 
@@ -483,7 +533,9 @@ ggplot(water_clean, aes(x = log(illnesses))) +
 
 Distribution of log-transformed outbreak size.
 
-### 6.3 Outbreak Size by Season
+### 7.3 Outbreak Size by Season
+
+Code
 
 ``` r
 
@@ -508,7 +560,9 @@ ggplot(water_clean, aes(x = season, y = illnesses, fill = season)) +
 
 Distribution of outbreak size across seasons on a logarithmic scale.
 
-### 6.4 Monthly Outbreak Frequency
+### 7.4 Monthly Outbreak Frequency
+
+Code
 
 ``` r
 
@@ -531,7 +585,9 @@ water_clean |>
 
 Number of reported waterborne outbreaks by month.
 
-### 6.5 Annual Outbreak Frequency
+### 7.5 Annual Outbreak Frequency
+
+Code
 
 ``` r
 
@@ -551,11 +607,13 @@ water_clean |>
 
 Annual number of reported waterborne outbreaks from 1971 to 2023.
 
-### 6.6 Water Exposure Type by Season
+### 7.6 Water Exposure Type by Season
 
 Records containing multiple water exposure types are combined into a
 separate category because the individual combinations have very small
 sample sizes.
+
+Code
 
 ``` r
 
@@ -580,6 +638,8 @@ table(water_model$exposure_group)
     Recreational water -- untreated              Undetermined water
                                 361                             192 
 
+Code
+
 ``` r
 
 ggplot(water_model, aes(x = season, fill = exposure_group)) +
@@ -599,7 +659,7 @@ guides(fill = guide_legend(ncol = 2, title.position = "top"))
 
 Distribution of water exposure types across seasons.
 
-### 6.7 Interpretation of Visualizations
+### 7.7 Interpretation of Visualizations
 
 The original distribution of outbreak size is extremely right-skewed.
 Most outbreaks involve relatively few illnesses, while a small number of
@@ -628,15 +688,17 @@ These patterns support further investigation of seasonal differences in
 outbreak size while accounting for calendar year and water exposure
 type.
 
-## 7 Statistical Inference
+## 8 Statistical Inference
 
-### 7.1 Kruskal-Wallis Test
+### 8.1 Kruskal-Wallis Test
 
 Because outbreak size is highly right-skewed, a Kruskal-Wallis test is
 used to compare its distribution across the four seasons.
 
 The null hypothesis is that the distribution of outbreak size is the
 same across seasons.
+
+Code
 
 ``` r
 
@@ -649,12 +711,14 @@ kruskal.test(illnesses ~ season, data = water_clean)
     data:  illnesses by season
     Kruskal-Wallis chi-squared = 75.145, df = 3, p-value = 3.373e-16
 
-### 7.2 Pairwise Comparisons
+### 8.2 Pairwise Comparisons
 
 Pairwise Wilcoxon rank-sum tests are used to examine differences in
 outbreak size between individual seasons.
 
 The Holm method is applied to adjust for multiple comparisons.
+
+Code
 
 ``` r
 
@@ -678,7 +742,7 @@ pairwise.wilcox.test(
 
     P value adjustment method: holm 
 
-### 7.3 Seasonal Distribution of Outbreak Frequency
+### 8.3 Seasonal Distribution of Outbreak Frequency
 
 A chi-square goodness-of-fit test is used as a secondary analysis to
 examine whether reported outbreak counts are proportional to the
@@ -686,6 +750,8 @@ duration of each season.
 
 Under the null hypothesis, reported outbreaks are assumed to occur at a
 constant average rate per calendar day.
+
+Code
 
 ``` r
 
@@ -717,6 +783,8 @@ frequency_test
     data:  observed
     X-squared = 880.37, df = 3, p-value < 2.2e-16
 
+Code
+
 ``` r
 
 frequency_results <- data.frame(
@@ -740,6 +808,8 @@ knitr::kable(
 | Fall   |      525 |   773.85 |
 
 Observed and expected outbreak counts by season. {.table .caption-top}
+
+Code
 
 ``` r
 
@@ -769,7 +839,7 @@ ggplot(frequency_results, aes(x = Season)) +
 
 Observed and expected outbreak counts by season.
 
-### 7.4 Interpretation of Statistical Tests
+### 8.4 Interpretation of Statistical Tests
 
 The Kruskal-Wallis test indicated a statistically significant difference
 in outbreak size distributions across seasons (H = 75.145, df = 3, p =
@@ -797,17 +867,19 @@ examine the adjusted association between season and outbreak size.
 The frequency analysis describes reported outbreaks rather than
 population-level disease incidence or individual infection risk.
 
-## 8 Regression Analysis
+## 9 Regression Analysis
 
 Because outbreak size is highly right-skewed, the natural logarithm of
 the number of illnesses is used as the outcome in the regression models.
 
 Winter is used as the reference season.
 
-### 8.1 Unadjusted Model
+### 9.1 Unadjusted Model
 
 The first model examines the association between season and
 log-transformed outbreak size without adjusting for other variables.
+
+Code
 
 ``` r
 
@@ -840,6 +912,8 @@ summary(water_fit1)
     Multiple R-squared:  0.01854,   Adjusted R-squared:  0.01759
     F-statistic: 19.53 on 3 and 3102 DF,  p-value: 1.523e-12
 
+Code
+
 ``` r
 
 confint(water_fit1)
@@ -851,10 +925,12 @@ confint(water_fit1)
     seasonSummer  0.29749855 0.6347055
     seasonFall   -0.24015410 0.1605068
 
-### 8.2 Model Adjusted for Calendar Year
+### 9.2 Model Adjusted for Calendar Year
 
 Calendar year is included to account for potential changes in outbreak
 characteristics and reporting practices over time.
+
+Code
 
 ``` r
 
@@ -888,6 +964,8 @@ summary(water_fit2)
     Multiple R-squared:  0.2749,    Adjusted R-squared:  0.274
     F-statistic: 293.9 on 4 and 3101 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(water_fit2)
@@ -900,9 +978,11 @@ confint(water_fit2)
     seasonFall    -0.27447883   0.07003584
     year          -0.05576093  -0.04952632
 
-### 8.3 Fully Adjusted Model
+### 9.3 Fully Adjusted Model
 
 The third model adjusts for both calendar year and water exposure type.
+
+Code
 
 ``` r
 
@@ -953,6 +1033,8 @@ summary(water_fit3)
     Multiple R-squared:  0.2865,    Adjusted R-squared:  0.2844
     F-statistic: 138.1 on 9 and 3096 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(water_fit3)
@@ -970,10 +1052,12 @@ confint(water_fit3)
     exposure_groupRecreational water -- untreated -0.18936438   0.14320454
     exposure_groupUndetermined water              -0.87889495  -0.45865786
 
-### 8.4 Model Comparison
+### 9.4 Model Comparison
 
 The three nested regression models are compared to examine whether
 adding calendar year and water exposure type improves model fit.
+
+Code
 
 ``` r
 
@@ -996,6 +1080,8 @@ The overall association between season and outbreak size after
 adjustment is also examined by comparing models with and without the
 season variable.
 
+Code
+
 ``` r
 
 water_reduced <- lm(
@@ -1016,10 +1102,12 @@ anova(water_reduced, water_fit3)
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-### 8.5 Interpretation on the Original Scale
+### 9.5 Interpretation on the Original Scale
 
 The regression coefficients and confidence intervals for season are
 exponentiated to obtain geometric mean ratios.
+
+Code
 
 ``` r
 
@@ -1052,7 +1140,7 @@ knitr::kable(
 Adjusted geometric mean ratios of outbreak size relative to winter.
 {.table .caption-top}
 
-### 8.6 Interpretation of Regression Results
+### 9.6 Interpretation of Regression Results
 
 In the unadjusted model, summer was positively associated with
 log-transformed outbreak size compared with winter.
@@ -1083,7 +1171,9 @@ than winter outbreaks, even after accounting for differences in calendar
 year and water exposure type. However, model assumptions and the
 influence of extreme observations require further examination.
 
-### 8.7 Visualization of Adjusted Seasonal Associations
+### 9.7 Visualization of Adjusted Seasonal Associations
+
+Code
 
 ``` r
 
@@ -1106,11 +1196,13 @@ ggplot(season_effects, aes(x = Ratio, y = Season)) +
 
 Adjusted geometric mean ratios of outbreak size relative to winter.
 
-## 9 Model Diagnostics
+## 10 Model Diagnostics
 
 Diagnostic plots are used to evaluate the assumptions of the fully
 adjusted regression model, including linearity, residual normality,
 constant variance, and influential observations.
+
+Code
 
 ``` r
 
@@ -1122,12 +1214,14 @@ plot(water_fit3)
 
 Diagnostic plots for the fully adjusted outbreak size regression model.
 
+Code
+
 ``` r
 
 par(mfrow = c(1, 1))
 ```
 
-### 9.1 Interpretation of Model Diagnostics
+### 10.1 Interpretation of Model Diagnostics
 
 The residuals versus fitted values plot shows no strong systematic
 curvature, although the spread of residuals increases with fitted
@@ -1144,12 +1238,14 @@ residuals or relatively high leverage.
 Therefore, robust standard errors and sensitivity analyses are used to
 evaluate the reliability of the regression results.
 
-## 10 Sensitivity Analysis
+## 11 Sensitivity Analysis
 
-### 10.1 Heteroscedasticity-Robust Standard Errors
+### 11.1 Heteroscedasticity-Robust Standard Errors
 
 Robust standard errors are used to reduce the effect of potential
 heteroscedasticity on statistical inference.
+
+Code
 
 ``` r
 
@@ -1189,6 +1285,8 @@ coeftest(water_fit3, vcov. = water_robust)
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
+Code
+
 ``` r
 
 exp(coefci(water_fit3, vcov. = water_robust)[season_terms, ])
@@ -1199,13 +1297,15 @@ exp(coefci(water_fit3, vcov. = water_robust)[season_terms, ])
     seasonSummer 1.3010739 1.746915
     seasonFall   0.7706603 1.067773
 
-### 10.2 Excluding the Largest Outbreak
+### 11.2 Excluding the Largest Outbreak
 
 The largest outbreak occurred in Wisconsin in 1993 and involved 403,000
 reported illnesses.
 
 To evaluate its influence, the fully adjusted regression model is fitted
 again after excluding this observation.
+
+Code
 
 ``` r
 
@@ -1216,6 +1316,8 @@ nrow(water_no_extreme)
 ```
 
     [1] 3105
+
+Code
 
 ``` r
 
@@ -1266,6 +1368,8 @@ summary(water_fit_no_extreme)
     Multiple R-squared:  0.2891,    Adjusted R-squared:  0.2871
     F-statistic: 139.9 on 9 and 3095 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 exp(coef(water_fit_no_extreme)[season_terms])
@@ -1273,6 +1377,8 @@ exp(coef(water_fit_no_extreme)[season_terms])
 
     seasonSpring seasonSummer   seasonFall
        1.1434823    1.5073822    0.9079804 
+
+Code
 
 ``` r
 
@@ -1284,7 +1390,7 @@ exp(confint(water_fit_no_extreme)[season_terms, ])
     seasonSummer 1.3020880 1.745044
     seasonFall   0.7654066 1.077112
 
-### 10.3 Alternative Adjustment for Calendar Year
+### 11.3 Alternative Adjustment for Calendar Year
 
 The primary model treats calendar year as a continuous variable,
 assuming a linear association between year and log-transformed outbreak
@@ -1292,6 +1398,8 @@ size.
 
 As a sensitivity analysis, calendar year is treated as a categorical
 variable to allow more flexible adjustment for temporal changes.
+
+Code
 
 ``` r
 
@@ -1308,6 +1416,8 @@ summary(water_fit_year_factor)$coefficients[season_terms, ]
     seasonSummer  0.3842998 0.07578147  5.071158 4.190714e-07
     seasonFall   -0.1145949 0.08820180 -1.299235 1.939616e-01
 
+Code
+
 ``` r
 
 exp(coef(water_fit_year_factor)[season_terms])
@@ -1315,6 +1425,8 @@ exp(coef(water_fit_year_factor)[season_terms])
 
     seasonSpring seasonSummer   seasonFall
        1.1592590    1.4685857    0.8917273 
+
+Code
 
 ``` r
 
@@ -1326,7 +1438,7 @@ exp(confint(water_fit_year_factor)[season_terms, ])
     seasonSummer 1.2658094 1.703846
     seasonFall   0.7501096 1.060082
 
-### 10.4 Interpretation of Sensitivity Analyses
+### 11.4 Interpretation of Sensitivity Analyses
 
 The use of HC3 robust standard errors produced results similar to those
 obtained using conventional standard errors. The adjusted geometric mean
@@ -1351,10 +1463,12 @@ These findings suggest that the main result is not strongly dependent on
 the largest outbreak, the conventional standard error calculation, or
 the linear specification of calendar year.
 
-### 10.5 Comparison of Regression Results
+### 11.5 Comparison of Regression Results
 
 The estimated geometric mean ratios for summer relative to winter are
 compared across the different analytical approaches.
+
+Code
 
 ``` r
 
@@ -1402,6 +1516,8 @@ knitr::kable(
 Geometric mean ratios for summer relative to winter across analytical
 approaches. {.table .caption-top}
 
+Code
+
 ``` r
 
 ggplot(water_results, aes(x = Ratio, y = Model)) +
@@ -1424,9 +1540,9 @@ ggplot(water_results, aes(x = Ratio, y = Model)) +
 Comparison of summer outbreak size estimates across analytical
 approaches.
 
-## 11 Discussion
+## 12 Discussion
 
-### 11.1 Main Findings
+### 12.1 Main Findings
 
 This study examined seasonal differences in the size of reported
 waterborne disease outbreaks using 3,106 outbreak records from 1971 to
@@ -1452,7 +1568,7 @@ did not substantially change the main conclusion.
 The secondary analysis also showed that summer had considerably more
 reported outbreaks than expected under a constant daily reporting rate.
 
-### 11.2 Public Health Implications
+### 12.2 Public Health Implications
 
 The observed seasonal pattern may be related to changes in recreational
 water use and environmental conditions during warmer months.
@@ -1467,7 +1583,7 @@ safety monitoring and public health prevention efforts. Further research
 would be needed to identify the specific factors responsible for the
 observed seasonal differences.
 
-### 11.3 Limitations
+### 12.3 Limitations
 
 First, the dataset includes reported outbreaks rather than all
 waterborne outbreaks. Underreporting and changes in surveillance
@@ -1495,14 +1611,14 @@ population exposed to different water sources. Therefore, the results
 describe reported outbreak frequency and size rather than individual
 infection risk or population-level disease incidence.
 
-### 11.4 Future Research
+### 12.4 Future Research
 
 Future studies could include geographical information, weather
 conditions, pathogen characteristics, and population exposure data to
 better understand the factors associated with seasonal differences in
 waterborne disease outbreaks.
 
-## 12 Conclusion
+## 13 Conclusion
 
 Reported waterborne disease outbreaks were more frequent and generally
 larger during summer than during other seasons.
@@ -1518,3 +1634,22 @@ largest outbreak or the selected specification of calendar year.
 The results highlight the importance of considering season when studying
 reported waterborne disease outbreaks, while recognizing the limitations
 of observational surveillance data.
+
+## 14 AI Use Disclosure
+
+AI Model: OpenAI ChatGPT (GPT-6.2)
+
+Representative Prompts:
+
+1.  Please help me improve and polish the language of this explanation.
+2.  This command returned an error. Could you explain the reason and
+    suggest how to fix it?
+3.  Please provide some ideas and guidance on how to structure a
+    scientific data analysis report.
+
+Role of AI:
+
+With the assistance of AI, I improved my English expression and gained a
+better understanding of how to organize a scientific data analysis
+report. Since this was my first time developing a report of this kind,
+AI provided helpful guidance throughout the process.

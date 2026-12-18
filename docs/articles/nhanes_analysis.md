@@ -1,6 +1,21 @@
 # Association Between BMI and Systolic Blood Pressure
 
-## 1 Introduction
+## 1 Abstract
+
+Elevated blood pressure is a major cardiovascular health concern, and
+understanding its association with body mass index (BMI) may help
+characterize related risk factors. This study used NHANES data to
+examine the relationship between BMI and systolic blood pressure among
+U.S. adults aged 40 years and older. A total of 4,353 complete sample
+records were analyzed using linear regression adjusted for age, sex, and
+race. Each one-unit increase in BMI was associated with an estimated
+0.178 mmHg higher systolic blood pressure (cluster-robust 95% CI:
+0.050–0.305). Sensitivity analyses supported a positive association,
+although the estimated effect was small and evidence for differences by
+sex was inconclusive. The findings are observational and do not
+establish causality.
+
+## 2 Introduction
 
 Body mass index (BMI) is a commonly used measure of body weight relative
 to height. Understanding its relationship with blood pressure is
@@ -10,7 +25,7 @@ cardiovascular disease.
 This study examines the association between BMI and systolic blood
 pressure among U.S. adults aged 40 years and older.
 
-## 2 Research Question
+## 3 Research Question
 
 How is body mass index associated with systolic blood pressure among
 U.S. adults aged 40 years and older?
@@ -18,7 +33,7 @@ U.S. adults aged 40 years and older?
 The analysis will adjust for age, sex, and race as potential
 confounders.
 
-## 3 Data Source
+## 4 Data Source
 
 The data are obtained from the National Health and Nutrition Examination
 Survey (NHANES), conducted by the National Center for Health Statistics
@@ -39,6 +54,8 @@ Data sources and documentation:
 - [Dataset
   Documentation](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html)
 
+Code
+
 ``` r
 
 library(NHANES)
@@ -51,7 +68,7 @@ dim(NHANES)
 
     [1] 10000    77
 
-## 4 Data Preparation
+## 5 Data Preparation
 
 The analysis is restricted to adults aged 40 years and older. Six
 variables are selected for participant identification, exposure,
@@ -66,6 +83,8 @@ outcome, and covariate adjustment.
 | Sex      | Sex                                    | Categorical |
 | Race1    | Race and ethnicity                     | Categorical |
 
+Code
+
 ``` r
 
 nhanes_sub <- NHANES |>
@@ -77,7 +96,9 @@ dim(nhanes_sub)
 
     [1] 4541    6
 
-### 4.1 Missing Data
+### 5.1 Missing Data
+
+Code
 
 ``` r
 
@@ -89,6 +110,8 @@ colSums(is.na(nhanes_sub))
 
 Complete-case analysis is used to exclude observations with missing
 values in the selected variables.
+
+Code
 
 ``` r
 
@@ -104,12 +127,14 @@ records with missing values. Repeated participant IDs are retained in
 the primary analysis because they result from the resampling procedure
 used in the NHANES dataset.
 
-## 5 Descriptive Statistics
+## 6 Descriptive Statistics
 
-### 5.1 Continuous Variables
+### 6.1 Continuous Variables
 
 The mean, standard deviation, median, minimum, and maximum are
 calculated for age, BMI, and systolic blood pressure.
+
+Code
 
 ``` r
 
@@ -147,10 +172,12 @@ nhanes_clean |>
     BPSysAve_min     78.00
     BPSysAve_max    226.00
 
-### 5.2 Categorical Variables
+### 6.2 Categorical Variables
 
 The distributions of sex and race are summarized using frequencies and
 percentages.
+
+Code
 
 ``` r
 
@@ -162,6 +189,8 @@ nhanes_clean |>
          Sex    n percentage
     1 female 2218      50.95
     2   male 2135      49.05
+
+Code
 
 ``` r
 
@@ -177,7 +206,7 @@ nhanes_clean |>
     4    White 3178      73.01
     5    Other  263       6.04
 
-### 5.3 Summary of Descriptive Statistics
+### 6.3 Summary of Descriptive Statistics
 
 The final analytical dataset contains 4,353 complete sample records. The
 mean age is 57.58 years (SD = 11.89), the mean BMI is 29.05 kg/m² (SD =
@@ -191,9 +220,11 @@ Both BMI and systolic blood pressure have mean values slightly higher
 than their medians. Their distributions will be examined further through
 visualization.
 
-## 6 Data Visualization
+## 7 Data Visualization
 
-### 6.1 Distribution of BMI
+### 7.1 Distribution of BMI
+
+Code
 
 ``` r
 
@@ -210,7 +241,9 @@ ggplot(nhanes_clean, aes(x = BMI)) +
 
 Distribution of BMI among adults aged 40 years and older.
 
-### 6.2 Distribution of Systolic Blood Pressure
+### 7.2 Distribution of Systolic Blood Pressure
+
+Code
 
 ``` r
 
@@ -227,7 +260,9 @@ ggplot(nhanes_clean, aes(x = BPSysAve)) +
 
 Distribution of average systolic blood pressure.
 
-### 6.3 Association Between BMI and Systolic Blood Pressure
+### 7.3 Association Between BMI and Systolic Blood Pressure
+
+Code
 
 ``` r
 
@@ -245,7 +280,9 @@ ggplot(nhanes_clean, aes(x = BMI, y = BPSysAve)) +
 
 Relationship between BMI and systolic blood pressure.
 
-### 6.4 Association by Sex
+### 7.4 Association by Sex
+
+Code
 
 ``` r
 
@@ -264,7 +301,7 @@ ggplot(nhanes_clean, aes(x = BMI, y = BPSysAve, color = Sex)) +
 
 Relationship between BMI and systolic blood pressure by sex.
 
-### 6.5 Interpretation of Visualizations
+### 7.5 Interpretation of Visualizations
 
 The distribution of BMI is right-skewed, with most observations between
 20 and 40 kg/m². Systolic blood pressure also shows a right-skewed
@@ -282,12 +319,14 @@ further through regression analysis.
 Several extreme observations are present. Their potential influence will
 be evaluated through model diagnostics.
 
-## 7 Linear Regression
+## 8 Linear Regression
 
-### 7.1 Simple Linear Regression
+### 8.1 Simple Linear Regression
 
 A simple linear regression model is used to examine the unadjusted
 association between BMI and systolic blood pressure.
+
+Code
 
 ``` r
 
@@ -315,6 +354,8 @@ summary(model1)
     Multiple R-squared:  0.003811,  Adjusted R-squared:  0.003582
     F-statistic: 16.65 on 1 and 4351 DF,  p-value: 4.583e-05
 
+Code
+
 ``` r
 
 confint(model1)
@@ -324,11 +365,13 @@ confint(model1)
     (Intercept) 117.3648969 122.3747449
     BMI           0.0910316   0.2594316
 
-### 7.2 Multiple Linear Regression
+### 8.2 Multiple Linear Regression
 
 A multiple linear regression model is fitted to examine the association
 between BMI and systolic blood pressure after adjusting for age, sex,
 and race.
+
+Code
 
 ``` r
 
@@ -363,6 +406,8 @@ summary(model2)
     Multiple R-squared:  0.1292,    Adjusted R-squared:  0.1278
     F-statistic: 92.07 on 7 and 4345 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(model2)
@@ -378,11 +423,13 @@ confint(model2)
     Race1White    -6.72653385 -3.32253856
     Race1Other    -7.47870612 -2.24171896
 
-### 7.3 Interaction Between BMI and Sex
+### 8.3 Interaction Between BMI and Sex
 
 The exploratory visualization suggests that the association between BMI
 and systolic blood pressure may differ by sex. An interaction term is
 therefore included in the regression model.
+
+Code
 
 ``` r
 
@@ -418,6 +465,8 @@ summary(model3)
     Multiple R-squared:  0.1302,    Adjusted R-squared:  0.1286
     F-statistic: 81.29 on 8 and 4344 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(model3)
@@ -434,6 +483,8 @@ confint(model3)
     Race1Other    -7.3568154 -2.11807982
     BMI:Sexmale   -0.3568150 -0.02663782
 
+Code
+
 ``` r
 
 anova(model2, model3)
@@ -449,7 +500,7 @@ anova(model2, model3)
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-### 7.4 Interpretation of Regression Results
+### 8.4 Interpretation of Regression Results
 
 In the simple linear regression model, a one-unit increase in BMI was
 associated with a 0.175 mmHg higher systolic blood pressure (95% CI:
@@ -482,11 +533,13 @@ linear regression assumptions. Because the dataset contains repeated
 participant IDs from resampling, these inference results should be
 interpreted cautiously.
 
-## 8 Model Diagnostics
+## 9 Model Diagnostics
 
 Diagnostic plots are used to evaluate the assumptions of the multiple
 linear regression model, including linearity, residual normality,
 constant variance, and influential observations.
+
+Code
 
 ``` r
 
@@ -498,12 +551,14 @@ plot(model2)
 
 Diagnostic plots for the multiple linear regression model.
 
+Code
+
 ``` r
 
 par(mfrow = c(1, 1))
 ```
 
-### 8.1 Interpretation of Model Diagnostics
+### 9.1 Interpretation of Model Diagnostics
 
 The residuals versus fitted values plot shows no strong systematic
 curvature, suggesting that the linearity assumption is reasonably
@@ -525,14 +580,16 @@ Overall, the linear regression model provides a useful description of
 the association, but the conventional standard errors and confidence
 intervals should be interpreted cautiously.
 
-## 9 Sensitivity Analysis
+## 10 Sensitivity Analysis
 
-### 9.1 Analysis Using Unique Participant IDs
+### 10.1 Analysis Using Unique Participant IDs
 
 The primary analysis retains repeated participant IDs because they are
 part of the resampling procedure used in the NHANES dataset. As a
 sensitivity analysis, the regression models are fitted again using one
 record per participant.
+
+Code
 
 ``` r
 
@@ -543,6 +600,8 @@ nrow(nhanes_unique)
 ```
 
     [1] 2742
+
+Code
 
 ``` r
 
@@ -577,6 +636,8 @@ summary(model_unique)
     Multiple R-squared:  0.1389,    Adjusted R-squared:  0.1367
     F-statistic: 62.98 on 7 and 2734 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(model_unique)["BMI", ]
@@ -587,6 +648,8 @@ confint(model_unique)["BMI", ]
 
 The interaction model is also fitted using unique participant records to
 examine whether the observed sex difference remains consistent.
+
+Code
 
 ``` r
 
@@ -624,6 +687,8 @@ summary(model_unique_interaction)
     Multiple R-squared:  0.1401,    Adjusted R-squared:  0.1376
     F-statistic: 55.68 on 8 and 2733 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 anova(model_unique, model_unique_interaction)
@@ -639,11 +704,13 @@ anova(model_unique, model_unique_interaction)
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-### 9.2 Cluster-Robust Standard Errors
+### 10.2 Cluster-Robust Standard Errors
 
 Cluster-robust standard errors are used to account for
 heteroscedasticity and potential dependence among records with the same
 participant ID.
+
+Code
 
 ``` r
 
@@ -659,6 +726,8 @@ library(lmtest)
     The following objects are masked from 'package:base':
 
         as.Date, as.Date.numeric
+
+Code
 
 ``` r
 
@@ -682,6 +751,8 @@ coeftest(model2, vcov. = robust_vcov)
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
+Code
+
 ``` r
 
 coefci(model2, vcov. = robust_vcov)["BMI", ]
@@ -689,6 +760,8 @@ coefci(model2, vcov. = robust_vcov)["BMI", ]
 
          2.5 %     97.5 %
     0.05007831 0.30547259 
+
+Code
 
 ``` r
 
@@ -714,10 +787,12 @@ coeftest(
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-### 9.3 Influential Observations
+### 10.3 Influential Observations
 
 Cook’s distance is used to identify potentially influential
 observations. A threshold of 4/n is used as a screening criterion.
+
+Code
 
 ``` r
 
@@ -727,6 +802,8 @@ sum(cook > 4 / nrow(nhanes_clean))
 ```
 
     [1] 259
+
+Code
 
 ``` r
 
@@ -738,6 +815,8 @@ max(cook)
 The adjusted regression model is fitted again after excluding
 observations above this threshold to evaluate the sensitivity of the
 estimated BMI association.
+
+Code
 
 ``` r
 
@@ -775,6 +854,8 @@ summary(model_influence)
     Multiple R-squared:  0.1666,    Adjusted R-squared:  0.1652
     F-statistic: 116.7 on 7 and 4086 DF,  p-value: < 2.2e-16
 
+Code
+
 ``` r
 
 confint(model_influence)["BMI", ]
@@ -783,7 +864,7 @@ confint(model_influence)["BMI", ]
         2.5 %    97.5 %
     0.1419261 0.2835079 
 
-### 9.4 Interpretation of Sensitivity Analyses
+### 10.4 Interpretation of Sensitivity Analyses
 
 After removing repeated participant IDs, 2,742 unique participants
 remained. The adjusted BMI coefficient decreased from 0.178 to 0.132
@@ -810,7 +891,9 @@ Overall, the sensitivity analyses support a positive association between
 BMI and systolic blood pressure, although the estimated magnitude varies
 across analytical approaches.
 
-### 9.5 Comparison of Regression Results
+### 10.5 Comparison of Regression Results
+
+Code
 
 ``` r
 
@@ -859,6 +942,8 @@ knitr::kable(results, digits = 3,
 
 BMI coefficients and 95% confidence intervals. {.table .caption-top}
 
+Code
+
 ``` r
 
 ggplot(results, aes(x = Estimate, y = reorder(Model, Estimate))) +
@@ -877,9 +962,9 @@ ggplot(results, aes(x = Estimate, y = reorder(Model, Estimate))) +
 
 Comparison of BMI coefficients across analytical approaches.
 
-## 10 Discussion
+## 11 Discussion
 
-### 10.1 Main Findings
+### 11.1 Main Findings
 
 This study examined the association between BMI and systolic blood
 pressure among adults aged 40 years and older using NHANES data.
@@ -900,7 +985,7 @@ statistically significant after accounting for heteroscedasticity and
 repeated participant IDs. Further investigation would be needed to
 determine whether this difference is consistent.
 
-### 10.2 Limitations
+### 11.2 Limitations
 
 First, NHANES is a cross-sectional observational survey. The observed
 association does not establish a causal relationship between BMI and
@@ -923,13 +1008,13 @@ Finally, model diagnostics indicated heteroscedasticity and departures
 from residual normality. These findings limit the reliability of
 conventional regression-based inference.
 
-### 10.3 Future Research
+### 11.3 Future Research
 
 Future studies could incorporate the original NHANES survey weights,
 additional health-related covariates, and nonlinear models to better
 characterize the relationship between BMI and blood pressure.
 
-## 11 Conclusion
+## 12 Conclusion
 
 Among the NHANES sample records of adults aged 40 years and older,
 higher BMI was associated with slightly higher systolic blood pressure
@@ -941,3 +1026,22 @@ modification by sex was inconclusive.
 
 These findings suggest that BMI is associated with systolic blood
 pressure but explains only a limited proportion of its variability.
+
+## 13 AI Use Disclosure
+
+AI Model: OpenAI ChatGPT (GPT-6.2)
+
+Representative Prompts:
+
+1.  Please help me improve and polish the language of this explanation.
+2.  This command returned an error. Could you explain the reason and
+    suggest how to fix it?
+3.  Please provide some ideas and guidance on how to structure a
+    scientific data analysis report.
+
+Role of AI:
+
+With the assistance of AI, I improved my English expression and gained a
+better understanding of how to organize a scientific data analysis
+report. Since this was my first time developing a report of this kind,
+AI provided helpful guidance throughout the process.

@@ -8,11 +8,17 @@ format:
     toc-depth: 3
     toc-title: "On this page"
     number-sections: true
+    code-fold: true
 vignette: >
   %\VignetteIndexEntry{Seasonal Differences in Waterborne Disease Outbreak Size}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
+
+
+## Abstract
+
+Waterborne disease outbreaks remain an important public health concern, and understanding their seasonal patterns may help guide prevention efforts. This study examined seasonal differences in reported outbreak size using 3,106 waterborne outbreak records from the CDC National Outbreak Reporting System, covering 1971–2023. Descriptive statistics, nonparametric tests, and regression models were used to compare outbreak sizes across seasons. Summer had the highest median outbreak size (12 illnesses), compared with 6 in winter. After adjusting for calendar year and water exposure type, summer outbreaks had an estimated geometric mean size 50.8% higher than winter outbreaks (ratio = 1.508; robust 95% CI: 1.301–1.747). This finding remained consistent across sensitivity analyses. However, reporting limitations and the observational study design prevent causal conclusions.
 
 
 ## Introduction
@@ -912,3 +918,17 @@ After adjusting for calendar year and water exposure type, the geometric mean ou
 This association remained consistent across sensitivity analyses, suggesting that the main finding was not strongly influenced by the largest outbreak or the selected specification of calendar year.
 
 The results highlight the importance of considering season when studying reported waterborne disease outbreaks, while recognizing the limitations of observational surveillance data.
+
+## AI Use Disclosure
+
+AI Model: OpenAI ChatGPT (GPT-6.2)
+
+Representative Prompts:
+
+1. Please help me improve and polish the language of this explanation.
+2. This command returned an error. Could you explain the reason and suggest how to fix it?
+3. Please provide some ideas and guidance on how to structure a scientific data analysis report.
+
+Role of AI:
+
+With the assistance of AI, I improved my English expression and gained a better understanding of how to organize a scientific data analysis report. Since this was my first time developing a report of this kind, AI provided helpful guidance throughout the process.

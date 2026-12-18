@@ -41,13 +41,6 @@
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-course-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Course Resources</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-course-resources">
-<li><a class="dropdown-item" href="../articles/instructions.html">Project Instructions</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Project Suggestions</a></li>
-  </ul>
-</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -83,7 +76,10 @@
 <p>This project will examine two public health datasets using R. The first analysis will investigate the association between body mass index and systolic blood pressure using NHANES data. The second analysis will examine seasonal differences in the size of reported waterborne disease outbreaks in the United States.</p>
 </section><section class="level2"><h2 id="study-1-bmi-and-systolic-blood-pressure">Study 1: BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#study-1-bmi-and-systolic-blood-pressure"></a>
 </h2>
-<section class="level3"><h3 id="research-question">Research Question<a class="anchor" aria-label="anchor" href="#research-question"></a>
+<section class="level3"><h3 id="research-motivation">Research Motivation<a class="anchor" aria-label="anchor" href="#research-motivation"></a>
+</h3>
+<p>Previous research using NHANES III found that higher body mass index (BMI) was associated with higher systolic and diastolic blood pressure (Martins et al., 2003). These findings highlight the importance of understanding the relationship between body weight and cardiovascular health. This study further examines the association between BMI and systolic blood pressure among adults aged 40 years and older, accounting for age, sex, and race.</p>
+</section><section class="level3"><h3 id="research-question">Research Question<a class="anchor" aria-label="anchor" href="#research-question"></a>
 </h3>
 <p>How is body mass index associated with systolic blood pressure among U.S. adults aged 40 years and older?</p>
 </section><section class="level3"><h3 id="data-source-population-and-unit-of-analysis">Data Source, Population, and Unit of Analysis<a class="anchor" aria-label="anchor" href="#data-source-population-and-unit-of-analysis"></a>
@@ -107,7 +103,10 @@
 <p>Regression coefficients, confidence intervals, and model diagnostics will be reported. The limitations of using resampled survey data will be discussed, and a sensitivity analysis using unique participant IDs will be considered.</p>
 </section></section><section class="level2"><h2 id="study-2-seasonal-differences-in-waterborne-disease-outbreak-size">Study 2: Seasonal Differences in Waterborne Disease Outbreak Size<a class="anchor" aria-label="anchor" href="#study-2-seasonal-differences-in-waterborne-disease-outbreak-size"></a>
 </h2>
-<section class="level3"><h3 id="research-question-1">Research Question<a class="anchor" aria-label="anchor" href="#research-question-1"></a>
+<section class="level3"><h3 id="research-motivation-1">Research Motivation<a class="anchor" aria-label="anchor" href="#research-motivation-1"></a>
+</h3>
+<p>Waterborne disease outbreaks represent an ongoing public health concern in the United States. According to a CDC surveillance report, 56% of reported outbreaks associated with treated recreational water during 2000–2014 began between June and August (Hlavsa et al., 2018). This finding suggests an important seasonal pattern in outbreak occurrence. However, seasonal differences in outbreak frequency do not necessarily imply differences in outbreak size. Therefore, this study examines whether the number of reported illnesses per waterborne outbreak varies across seasons.</p>
+</section><section class="level3"><h3 id="research-question-1">Research Question<a class="anchor" aria-label="anchor" href="#research-question-1"></a>
 </h3>
 <p>How does the size of reported waterborne disease outbreaks vary across seasons in the United States?</p>
 </section><section class="level3"><h3 id="data-source-population-and-unit-of-analysis-1">Data Source, Population, and Unit of Analysis<a class="anchor" aria-label="anchor" href="#data-source-population-and-unit-of-analysis-1"></a>
@@ -142,6 +141,16 @@
 </h2>
 <p>Both studies are observational, so the results will be interpreted as associations rather than causal effects.</p>
 <p>The NHANES analysis may be affected by missing data, survey resampling, and unmeasured confounding. The CDC analysis may be affected by incomplete outbreak reporting and changes in surveillance practices over time.</p>
+</section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<ol type="1">
+<li><p>Martins, D., Tareen, N., Pan, D., &amp; Norris, K. (2003). The relationship between body mass index, blood pressure and pulse rate among normotensive and hypertensive participants in the third National Health and Nutrition Examination Survey (NHANES). <em>Cellular and Molecular Biology</em>, 49(8), 1305–1309. <a href="https://pubmed.ncbi.nlm.nih.gov/14984002/" class="external-link">PubMed</a>.</p></li>
+<li><p>Hlavsa, M. C., et al. (2018). Outbreaks associated with treated recreational water — United States, 2000–2014. <em>Morbidity and Mortality Weekly Report</em>, 67(19), 547–551. <a href="https://www.cdc.gov/mmwr/volumes/67/wr/mm6719a3.htm" class="external-link">CDC MMWR</a>.</p></li>
+</ol></section><section class="level2"><h2 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
+</h2>
+<p>AI Model:OpenAI ChatGPT (GPT-6.2)</p>
+<p>Representative Prompts and Requests: - Please help me improve the wording and clarity of this explanation. - This command returned an error. Could you explain the cause and suggest a solution? - Please provide some ideas on how to structure a data analysis report.</p>
+<p>Role of AI: With the assistance of AI, I improved my English expression and gained a better understanding of how to organize a scientific data analysis report. Since this was my first time developing a report of this kind, AI provided helpful guidance throughout the process.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

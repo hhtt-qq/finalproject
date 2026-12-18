@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Title: Public Health Data Analysis Using NHANES and CDC Outbreak Data • finalproject</title>
+<title>Public Health Data Analysis Using NHANES and CDC Outbreak Data • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Title: Public Health Data Analysis Using NHANES and CDC Outbreak Data">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Public Health Data Analysis Using NHANES and CDC Outbreak Data">
 <meta name="description" content="This project investigates the association between body mass index and systolic blood pressure using NHANES data. It also examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data. The analyses include descriptive statistics, data visualization, statistical inference, regression modeling, and sensitivity analyses.">
 <meta property="og:description" content="This project investigates the association between body mass index and systolic blood pressure using NHANES data. It also examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data. The analyses include descriptive statistics, data visualization, statistical inference, regression modeling, and sensitivity analyses.">
 </head>
@@ -41,13 +41,6 @@
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-course-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Course Resources</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-course-resources">
-<li><a class="dropdown-item" href="articles/instructions.html">Project Instructions</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Project Suggestions</a></li>
-  </ul>
-</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -64,32 +57,39 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>This project was completed as part of BST260 at the Harvard T.H. Chan School of Public Health in Fall 2026.</p>
-<div class="section level2">
-<h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
-</h2>
-<p>This project investigates two public health research questions using R. Both analyses include data preparation, descriptive statistics, visualization, statistical inference, regression modeling, and sensitivity analyses.</p>
-</div>
+<p><strong>BST260 Final Project | Harvard T.H. Chan School of Public Health | Fall 2026</strong></p>
+<p>This project investigates two public health research questions using R: the association between body mass index (BMI) and systolic blood pressure, and seasonal differences in waterborne disease outbreak size.</p>
+<p>Both studies use publicly available health data and apply data cleaning, visualization, statistical inference, regression modeling, and sensitivity analyses. The findings highlight meaningful patterns in public health data while acknowledging the limitations of observational analyses.</p>
 <div class="section level2">
 <h2 id="study-1-bmi-and-systolic-blood-pressure">Study 1: BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#study-1-bmi-and-systolic-blood-pressure"></a>
 </h2>
-<p>This study examines the association between BMI and systolic blood pressure among adults aged 40 years and older using NHANES data.</p>
-<p>After adjusting for age, sex, and race, higher BMI was associated with slightly higher systolic blood pressure. The positive association remained consistent across sensitivity analyses.</p>
+<p>Using NHANES data, this study examined 4,353 complete sample records from adults aged 40 years and older.</p>
+<p>After adjusting for age, sex, and race, each one-unit increase in BMI was associated with an estimated <strong>0.178 mmHg increase in systolic blood pressure</strong> (cluster-robust 95% CI: 0.050–0.305).</p>
+<p>The association was positive but relatively small. Sensitivity analyses supported the overall finding, although the observational design does not establish causality.</p>
+<div class="float">
+<img src="https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis_files/figure-html/unnamed-chunk-10-1.png" alt="Association between BMI and systolic blood pressure"><div class="figcaption">Association between BMI and systolic blood pressure</div>
+</div>
+<p><strong><a href="https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis.html">Read the full NHANES analysis</a></strong></p>
 </div>
 <div class="section level2">
 <h2 id="study-2-seasonal-differences-in-waterborne-disease-outbreak-size">Study 2: Seasonal Differences in Waterborne Disease Outbreak Size<a class="anchor" aria-label="anchor" href="#study-2-seasonal-differences-in-waterborne-disease-outbreak-size"></a>
 </h2>
-<p>This study examines seasonal differences in the size of reported waterborne disease outbreaks using CDC data from 1971 to 2023.</p>
-<p>After adjusting for calendar year and water exposure type, the geometric mean outbreak size was approximately 50.8% higher in summer than in winter. This finding remained consistent across sensitivity analyses.</p>
+<p>Using 3,106 reported waterborne outbreaks from CDC data covering 1971–2023, this study investigated whether outbreak size varied across seasons.</p>
+<p>Summer had the highest median outbreak size (<strong>12 illnesses</strong>, compared with <strong>6 in winter</strong>). After adjusting for calendar year and water exposure type, the estimated geometric mean outbreak size in summer was <strong>50.8% higher than in winter</strong> (robust 95% CI for the ratio: 1.301–1.747).</p>
+<p>These findings suggest seasonal differences in reported outbreak severity, although reporting limitations and the observational design restrict causal interpretation.</p>
+<div class="float">
+<img src="https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis_files/figure-html/unnamed-chunk-16-1.png" alt="Waterborne disease outbreak size by season"><div class="figcaption">Waterborne disease outbreak size by season</div>
+</div>
+<p><strong><a href="https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis.html">Read the full CDC Waterborne analysis</a></strong></p>
 </div>
 <div class="section level2">
-<h2 id="project-website">Project Website<a class="anchor" aria-label="anchor" href="#project-website"></a>
+<h2 id="project-pages">Project Pages<a class="anchor" aria-label="anchor" href="#project-pages"></a>
 </h2>
 <ul>
 <li><a href="https://hhtt-qq.github.io/finalproject/">Project Homepage</a></li>
-<li><a href="https://hhtt-qq.github.io/finalproject/articles/proposal.html">Project Proposal</a></li>
-<li><a href="https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis.html">NHANES Analysis</a></li>
-<li><a href="https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis.html">CDC Waterborne Analysis</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/proposal.html">Research Proposal</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/nhanes_analysis.html">Study 1: NHANES Analysis</a></li>
+<li><a href="https://hhtt-qq.github.io/finalproject/articles/waterborne_analysis.html">Study 2: Waterborne Analysis</a></li>
 </ul>
 </div>
 <div class="section level2">
@@ -132,9 +132,8 @@
 <div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
-<li>
-<a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a>
-</li>
+<li><a href="LICENSE.html">Full license</a></li>
+<li><small><a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></li>
 </ul>
 </div>
 
